@@ -1,0 +1,10 @@
+# Base PHPStan configuration for the module, included by the version-specific configs.
+# The shared action merges vendor/prestashop/php-dev-tools/phpstan/ps-module-extension.neon
+# and passes the analysed paths (ps_mainmenu.php, upgrade/) on the command line.
+parameters:
+  # Ps_MenuTopLinks is loaded with a require in ps_mainmenu.php, not autoloaded:
+  # declare its file so PHPStan knows the class.
+  scanFiles:
+    - ../../../ps_menutoplinks.class.php
+  parallel:
+    maximumNumberOfProcesses: 1
